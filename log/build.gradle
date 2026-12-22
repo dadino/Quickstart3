@@ -1,6 +1,5 @@
 plugins {
     id 'com.android.library'
-    id 'org.jetbrains.kotlin.android'
     id 'kotlin-parcelize'
 }
 
@@ -13,12 +12,15 @@ ext {
 apply from: "${rootProject.projectDir}/scripts/vannitech-mavencentral.gradle"
 
 android {
-    compileSdk rootProject.compileSdk
+    compileSdk {
+        version = release(rootProject.compileSdk) {
+            minorApiLevel = rootProject.compileSdkMinor
+        }
+    }
 
     buildFeatures.buildConfig = true
     defaultConfig {
         minSdk rootProject.minSdk
-        targetSdk rootProject.targetSdk
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         consumerProguardFiles "consumer-rules.pro"
@@ -30,17 +32,15 @@ android {
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
-    kotlin {
-        jvmToolchain(21)
-    }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_21
         targetCompatibility JavaVersion.VERSION_21
     }
-    kotlinOptions {
-        jvmTarget = "21"
-    }
     namespace 'com.dadino.quickstart3.log'
+}
+
+kotlin {
+    jvmToolchain(21)
 }
 
 dependencies {
