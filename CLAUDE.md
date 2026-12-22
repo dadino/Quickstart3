@@ -21,7 +21,11 @@ JDK 21 toolchain; Gradle 9.6, AGP 9.5 (built-in Kotlin: do not apply `kotlin-and
 
 ## Versioning / release convention
 
-The library version lives in the root `build.gradle` `ext` block (`versionCode`, `versionName`) and is applied to every published module via `scripts/vannitech-mavencentral.gradle`. Each module sets its own `PUBLISH_ARTIFACT_ID`. Release commits bump both values and use the message format `vX.Y.Z (code) - add: ... - fix: ... - remove: ...`.
+The library version lives in the root `build.gradle` `ext` block (`versionCode`, `versionName`) and is applied to every published module via `scripts/vannitech-mavencentral.gradle`. The artifact id is the module name.
+
+Shared module configuration lives in `scripts/`: `android-common.gradle` (SDK levels, Java/Kotlin toolchain, release build type; used by all modules) and `android-library.gradle` (library plugin + common + publishing). A library's `build.gradle` applies the latter and declares only its namespace, extra plugins and dependencies.
+
+Release commits bump both values and use the message format `vX.Y.Z (code) - add: ... - fix: ... - remove: ...`.
 
 ## Module layout (dependency direction)
 

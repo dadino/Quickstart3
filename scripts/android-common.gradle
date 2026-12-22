@@ -1,0 +1,32 @@
+// Android configuration shared by every module (the libraries and the sample app).
+// Apply it after the Android plugin; SDK levels come from the root build.gradle `ext` block.
+android {
+    compileSdk {
+        version = release(rootProject.compileSdk) {
+            minorApiLevel = rootProject.compileSdkMinor
+        }
+    }
+
+    buildFeatures.buildConfig = true
+
+    defaultConfig {
+        minSdk = rootProject.minSdk
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled = false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_21
+        targetCompatibility = JavaVersion.VERSION_21
+    }
+}
+
+kotlin {
+    jvmToolchain(21)
+}

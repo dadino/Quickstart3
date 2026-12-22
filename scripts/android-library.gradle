@@ -1,0 +1,20 @@
+// Everything a published library module needs: Android plugin, shared configuration and publishing.
+// The module name is used as the Maven artifact id.
+apply plugin: 'com.android.library'
+apply from: "${rootProject.projectDir}/scripts/android-common.gradle"
+
+android {
+    defaultConfig {
+        if (file('consumer-rules.pro').exists()) {
+            consumerProguardFiles 'consumer-rules.pro'
+        }
+    }
+}
+
+ext {
+    PUBLISH_GROUP_ID = rootProject.groupId
+    PUBLISH_VERSION = rootProject.versionName
+    PUBLISH_ARTIFACT_ID = project.name
+}
+
+apply from: "${rootProject.projectDir}/scripts/vannitech-mavencentral.gradle"
