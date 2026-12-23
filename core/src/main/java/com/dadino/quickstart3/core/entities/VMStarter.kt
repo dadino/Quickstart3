@@ -4,14 +4,16 @@ import androidx.lifecycle.Lifecycle
 import com.dadino.quickstart3.base.Event
 import com.dadino.quickstart3.core.components.BaseViewModel
 import com.dadino.quickstart3.core.components.OnConnectCallback
-import java.util.*
+import java.util.Queue
+import java.util.concurrent.ConcurrentLinkedQueue
 
 data class VMStarter(
 	val minimumState: Lifecycle.State = Lifecycle.State.RESUMED,
 	private val viewModelFactory: () -> BaseViewModel<*>
 ) {
 
-	private val eventQueue: Queue<Event> = LinkedList<Event>()
+	// Filled by the view and emptied also by the loop, which connects on another thread
+	private val eventQueue: Queue<Event> = ConcurrentLinkedQueue()
 
 	private val viewModelDelegate = lazy {
 		viewModelFactory().apply {

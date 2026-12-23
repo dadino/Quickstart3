@@ -18,6 +18,8 @@ import io.reactivex.Flowable
 import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.disposables.Disposable
+import io.reactivex.processors.FlowableProcessor
+import io.reactivex.processors.UnicastProcessor
 import java.util.*
 import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.TimeUnit
@@ -50,6 +52,7 @@ class QuickLoop<STATE : State>(
 ) {
 
   var enableLogging = false
+  @Volatile
   var canReceiveEvents = false
 
   private val eventSourcesCompositeDisposable = CompositeDisposable()
@@ -120,14 +123,21 @@ class QuickLoop<STATE : State>(
 	}
   }
 
-  private val eventRelay: PublishRelay<Event> = PublishRelay.create<Event>()
+  /**
+   * The events waiting to be processed, starting with [InitializeState].
+   *
+   * It keeps what arrives before the loop subscribes to it, or while the loop is initializing (from [onConnectCallback] or
+   * from a side effect of the [Start]), so those events are processed right after the initialization instead of being lost.
+   */
+  private val eventQueue: FlowableProcessor<Event> = UnicastProcessor.create<Event>().toSerialized()
+	.apply { onNext(InitializeState) }
 
   /**
    * This disposable manages the internal reactive stream that processes events, updates the state,
    * and handles side effects.
    *
    * The stream starts with an `InitializeState` event and filters out `NoOpEvent` events.
-   * It then converts the event relay to a Flowable with a buffer backpressure strategy.
+   * Events are buffered until they can be processed, one at a time.
    *
    * For each event, it:
    *  1. Retrieves the current state.
@@ -142,9 +152,7 @@ class QuickLoop<STATE : State>(
    * The result of each event processing is mapped to `true` (indicating successful processing).
    * The Flowable is then converted to an async operation and subscribed, starting the event processing loop.
    */
-  private val internalDisposable: Disposable = eventRelay.filter { it !is NoOpEvent }
-	.toFlowable(BackpressureStrategy.BUFFER)
-	.startWith(InitializeState)
+  private val internalDisposable: Disposable = eventQueue.filter { it !is NoOpEvent }
 	.map { event ->
 	  val previousState = currentState()
 	  val next = updater.internalUpdate(previousState, event)
@@ -233,7 +241,7 @@ class QuickLoop<STATE : State>(
   }
 
   fun receiveEvent(event: Event) {
-	eventRelay.accept(event)
+	eventQueue.onNext(event)
   }
 
   /**
@@ -251,7 +259,7 @@ class QuickLoop<STATE : State>(
    */
   fun attachEventSource(tag: String, eventObservable: Observable<Event>) {
 	if (eventSourcesMap.containsKey(tag).not()) {
-	  val newDisposable = eventObservable.subscribe(eventRelay)
+	  val newDisposable = eventObservable.subscribe { receiveEvent(it) }
 
 	  eventSourcesMap[tag] = newDisposable
 	  eventSourcesCompositeDisposable.add(newDisposable)
@@ -282,7 +290,7 @@ class QuickLoop<STATE : State>(
    *
    * For each side effect, the function iterates through a list of [sideEffectHandlers]. Each handler attempts to create a Flowable
    * that can handle the side effect. If a Flowable is successfully created:
-   *  - It subscribes to the Flowable and forwards emissions to the [eventRelay].
+   *  - It subscribes to the Flowable and forwards emissions to the [eventQueue].
    *  - It attaches a tag to the subscription for tracking purposes.
    *  - It marks the side effect as handled.
    *  - It breaks out of the handler loop.
@@ -301,7 +309,7 @@ class QuickLoop<STATE : State>(
 		val flowable = result.second
 		val key = result.third
 		if (flowable != null) {
-		  val disposable = flowable.subscribe(eventRelay)
+		  val disposable = flowable.subscribe { receiveEvent(it) }
 		  handler.setDisposable(disposable, key)
 		  val tag = "SideEffect:${sideEffect.javaClass.canonicalName}:${UUID.randomUUID()}"
 		  attachEventSource(tag, disposable)
