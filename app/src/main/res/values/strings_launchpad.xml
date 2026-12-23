@@ -1,0 +1,27 @@
+<resources>
+	<string name="launchpad_introduction">Each scenario shows one part of the library. In any screen, open the loop inspector from the top bar to see its events and states.</string>
+	<string name="launchpad_result_title">Returned by “%1$s”</string>
+	<string name="launchpad_result_empty">Closed without results</string>
+	<string name="launchpad_result_dismiss">Dismiss result</string>
+
+	<string name="counter_title">Counter</string>
+	<string name="counter_description">Events in, states out: the basic loop.</string>
+	<string name="effects_title">Side effects lab</string>
+	<string name="effects_description">Background work: cancel it, run it in parallel, watch it fail.</string>
+	<string name="lifecycle_title">Signals and lifecycle</string>
+	<string name="lifecycle_description">What happens when the app leaves the screen and comes back.</string>
+	<string name="editor_title">Decorated editor</string>
+	<string name="editor_description">Undo and autosave added to a view model that knows nothing about them.</string>
+	<string name="checkout_title">Checkout flow</string>
+	<string name="checkout_description">A multi-step flow where each step decides where to go next.</string>
+	<string name="survey_title">Adaptive survey</string>
+	<string name="survey_description">A flow whose steps are recalculated from the answers.</string>
+	<string name="preferences_title">Preferences</string>
+	<string name="preferences_description">SharedPreferences as live sources of state.</string>
+	<string name="formatting_title">Formatting gallery</string>
+	<string name="formatting_description">Texts, colors and icons that a state can hold without a Context.</string>
+	<string name="tasks_title">Task tree</string>
+	<string name="tasks_description">List items with indentation, selection and contextual actions.</string>
+	<string name="classic_title">Classic views</string>
+	<string name="classic_description">The Fragment and RecyclerView side of the library, inside Compose.</string>
+</resources>

@@ -1,6 +1,15 @@
 <resources>
-	<string name="app_name">QuickStart3 Sample</string>
-	<string name="title_activity_spinner">SpinnerActivity</string>
-	<string name="login_example_data_selector">Dati esempio</string>
-	<string name="title_activity_second">SecondActivity</string>
+	<string name="app_name">Quickstart3 Sample</string>
+	<string name="back">Back</string>
+
+	<string name="operation_idle">Idle</string>
+	<string name="operation_in_progress">In progress</string>
+	<string name="operation_done">Done</string>
+	<string name="operation_error">Error</string>
+
+	<string name="inspector_title">Loop inspector</string>
+	<string name="inspector_explanation">Every event received by the loops and what the updaters answered, newest first. Tap to expand.</string>
+	<string name="inspector_clear">Clear</string>
+	<string name="inspector_in">IN · %1$s</string>
+	<string name="inspector_out">OUT · %1$s</string>
 </resources>

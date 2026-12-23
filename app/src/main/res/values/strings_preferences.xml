@@ -1,0 +1,18 @@
+<resources>
+	<string name="preferences_notifications_title">Boolean</string>
+	<string name="preferences_notifications_explanation">The switch only asks to save the value. It moves when the repository emits what was stored.</string>
+	<string name="preferences_notifications">Notifications</string>
+	<string name="preferences_text_size_title">Int</string>
+	<string name="preferences_text_size">Text size: %1$d</string>
+	<string name="preferences_nickname_title">String</string>
+	<string name="preferences_nickname_explanation">It can be missing, so the repository emits an Optional.</string>
+	<string name="preferences_nickname">Nickname</string>
+	<string name="preferences_nickname_stored">Stored: %1$s</string>
+	<string name="preferences_nickname_none">Nothing stored</string>
+	<string name="preferences_nickname_save">Save nickname</string>
+	<string name="preferences_last_change_title">Long</string>
+	<string name="preferences_last_change_explanation">The time of the last change. Close the app and reopen it: all the values are still here.</string>
+	<string name="preferences_last_change_never">Never changed</string>
+	<string name="preferences_reset">Reset to defaults</string>
+	<string name="preferences_signal_reset">Preferences deleted: these are the defaults</string>
+</resources>

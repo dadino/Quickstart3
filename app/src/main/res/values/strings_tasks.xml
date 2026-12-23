@@ -1,0 +1,19 @@
+<resources>
+	<string name="tasks_explanation">Each row is a ListItem: its metadata says whether it is selected, how deep it is, which lines to draw and whether to hide its content while loading. The actions in the top bar depend on the selection.</string>
+	<string name="tasks_selection_single">One at a time</string>
+	<string name="tasks_selection_multiple">Several</string>
+	<string name="tasks_action_reload">Reload</string>
+	<string name="tasks_action_complete">Complete</string>
+	<string name="tasks_action_delete">Delete</string>
+	<string name="tasks_action_clear">Clear selection</string>
+	<string name="tasks_expand">Expand</string>
+	<string name="tasks_collapse">Collapse</string>
+	<plurals name="tasks_selected">
+		<item quantity="one">%1$d selected</item>
+		<item quantity="other">%1$d selected</item>
+	</plurals>
+	<plurals name="tasks_signal_deleted">
+		<item quantity="one">%1$d task deleted. Reload to get it back</item>
+		<item quantity="other">%1$d tasks deleted. Reload to get them back</item>
+	</plurals>
+</resources>

@@ -1,0 +1,24 @@
+<resources>
+	<string name="survey_explanation">The questions that follow depend on this answer. The updater recalculates all the steps from the state after each event.</string>
+	<string name="survey_question_role">What do you do?</string>
+	<string name="survey_question_platform">What do you develop for?</string>
+	<string name="survey_question_toolkit">How do you build interfaces?</string>
+	<string name="survey_question_tool">Where do you draw first?</string>
+	<string name="survey_question_rating">What do you think of unidirectional data flow?</string>
+	<string name="survey_answer_developer">I am a developer</string>
+	<string name="survey_answer_designer">I am a designer</string>
+	<string name="survey_answer_manager">I am a manager</string>
+	<string name="survey_answer_android">Android</string>
+	<string name="survey_answer_backend">Backend</string>
+	<string name="survey_answer_compose">Compose</string>
+	<string name="survey_answer_views">Views</string>
+	<string name="survey_answer_figma">Figma</string>
+	<string name="survey_answer_paper">Paper</string>
+	<string name="survey_answer_like">I like it</string>
+	<string name="survey_answer_love">I love it</string>
+	<string name="survey_review">Your answers</string>
+	<string name="survey_review_explanation">Change your role: only the questions you have not answered yet are asked.</string>
+	<string name="survey_edit">Edit</string>
+	<string name="survey_submit">Submit</string>
+	<string name="survey_signal_review">All questions answered</string>
+</resources>

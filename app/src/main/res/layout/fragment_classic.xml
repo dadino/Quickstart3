@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	android:layout_width="match_parent"
+	android:layout_height="match_parent"
+	android:orientation="vertical"
+	android:padding="@dimen/_16dp">
+
+	<TextView
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:text="@string/classic_explanation"
+		android:textAppearance="?attr/textAppearanceBody2" />
+
+	<com.dadino.quickstart3.sample.scenarios.classic.PersonSpinner
+		android:id="@+id/classic_spinner"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:layout_marginTop="@dimen/_16dp"
+		app:ls_label="@string/classic_person_label"
+		app:ls_retry="@string/classic_person_retry" />
+
+	<com.dadino.quickstart3.ui.widgets.LabeledTextView
+		android:id="@+id/classic_selected_person"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:layout_marginTop="@dimen/_16dp"
+		app:lt_label="@string/classic_selected_person" />
+
+	<com.google.android.material.button.MaterialButton
+		android:id="@+id/classic_reset"
+		style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:layout_marginTop="@dimen/_16dp"
+		android:text="@string/classic_reset_grid" />
+
+	<androidx.recyclerview.widget.RecyclerView
+		android:id="@+id/classic_grid"
+		android:layout_width="match_parent"
+		android:layout_height="0dp"
+		android:layout_weight="1" />
+</LinearLayout>

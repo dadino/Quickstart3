@@ -1,0 +1,29 @@
+<resources>
+	<string name="formatting_texts_title">Texts</string>
+	<string name="formatting_texts_explanation">Values that the state holds and the view resolves. Change the quantity to see plurals and dates follow. Dates are always in Italian, as the library formats them.</string>
+	<string name="formatting_quantity">Quantity</string>
+	<string name="formatting_more">More</string>
+	<string name="formatting_less">Less</string>
+	<plurals name="formatting_parcels">
+		<item quantity="one">%1$d parcel</item>
+		<item quantity="other">%1$d parcels</item>
+	</plurals>
+	<plurals name="formatting_parcels_status">
+		<item quantity="one">%1$d parcel (%2$s)</item>
+		<item quantity="other">%1$d parcels (%2$s)</item>
+	</plurals>
+	<string name="formatting_van">Van loaded with %1$d of %2$d parcels</string>
+	<string name="formatting_delivery">%1$s arriving on %2$s</string>
+	<string name="formatting_key_load">Load</string>
+	<string name="formatting_key_status">Status</string>
+	<string name="formatting_status_open">Room for more</string>
+	<string name="formatting_status_full">Full</string>
+	<string name="formatting_html_title">HTML</string>
+	<string name="formatting_html_explanation">The same value, rendered and raw.</string>
+	<string name="formatting_colors_title">Colors</string>
+	<string name="formatting_colors_explanation">The first one changes with the quantity.</string>
+	<string name="formatting_surfaces_title">Colors on surfaces</string>
+	<string name="formatting_surfaces_explanation">Icons declare the surface they are shown on. The repository installed by the app picks the readable color.</string>
+	<string name="formatting_icons_title">Icons</string>
+	<string name="formatting_icons_explanation">The second one is completed when the quantity reaches %1$d.</string>
+</resources>

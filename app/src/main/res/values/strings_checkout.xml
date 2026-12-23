@@ -1,0 +1,29 @@
+<resources>
+	<string name="checkout_published">Published steps: %1$s</string>
+	<string name="checkout_step_cart">Cart</string>
+	<string name="checkout_step_address">Address</string>
+	<string name="checkout_step_payment">Payment</string>
+	<string name="checkout_step_summary">Summary</string>
+	<string name="checkout_step_confirmed">Order confirmed</string>
+	<plurals name="checkout_items">
+		<item quantity="one">%1$d item</item>
+		<item quantity="other">%1$d items</item>
+	</plurals>
+	<string name="checkout_add_item">Add an item</string>
+	<string name="checkout_remove_item">Remove an item</string>
+	<string name="checkout_continue">Continue</string>
+	<string name="checkout_express">Express checkout</string>
+	<string name="checkout_express_explanation">Express checkout opens three steps at once. Going back from the summary still passes through each of them.</string>
+	<string name="checkout_edit">Edit</string>
+	<string name="checkout_cancel">Cancel the order</string>
+	<string name="checkout_payment_card">Credit card</string>
+	<string name="checkout_payment_cash">Cash on delivery</string>
+	<string name="checkout_payment_voucher">Voucher</string>
+	<string name="checkout_payment_voucher_disabled">Not available for this order</string>
+	<string name="checkout_place_order">Place the order</string>
+	<string name="checkout_place_order_explanation">It takes three seconds. Meanwhile the flow skips every event that would move it: try going back.</string>
+	<string name="checkout_order_placed">Order %1$s placed</string>
+	<string name="checkout_confirmed_explanation">The previous steps are gone, so going back closes the flow and returns its results to the launchpad.</string>
+	<string name="checkout_finish">Finish</string>
+	<string name="checkout_signal_back_to_cart">Back to the root of the flow</string>
+</resources>

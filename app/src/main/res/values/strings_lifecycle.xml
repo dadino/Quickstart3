@@ -1,0 +1,16 @@
+<resources>
+	<string name="lifecycle_signal_title">Buffered signal</string>
+	<string name="lifecycle_signal_explanation">Schedule a signal, then go to the home screen. The loop keeps it until you come back, so nothing is lost.</string>
+	<string name="lifecycle_signal_schedule">Send a signal in 5 seconds</string>
+	<string name="lifecycle_signal_scheduled">Signal on its way…</string>
+	<string name="lifecycle_signal_welcome">Welcome: this is a start signal</string>
+	<string name="lifecycle_signal_delayed">Signal sent at %1$s</string>
+	<string name="lifecycle_start_title">Start effect</string>
+	<string name="lifecycle_start_explanation">Requested by the updater together with the first state.</string>
+	<string name="lifecycle_timeline_title">Timeline</string>
+	<string name="lifecycle_timeline_explanation">The events received by the loop, newest first. Rotate the device: the view model and its timeline survive.</string>
+	<string name="lifecycle_log_greeting">Greeting loaded</string>
+	<string name="lifecycle_log_scheduled">Signal scheduled</string>
+	<string name="lifecycle_log_sent">Signal sent by the loop</string>
+	<string name="lifecycle_log_delivered">Signal of %1$s delivered to the view</string>
+</resources>

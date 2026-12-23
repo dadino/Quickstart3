@@ -1,0 +1,11 @@
+<resources>
+	<string name="classic_explanation">A BaseFragment with its own event manager. The first load of the people fails on purpose. Resize the cells with + and −.</string>
+	<string name="classic_person_label">Person</string>
+	<string name="classic_person_retry">Loading failed. Tap to retry</string>
+	<string name="classic_selected_person">Selected person</string>
+	<string name="classic_reset_grid">Reset the grid</string>
+	<string name="classic_grid_reset">Grid reset</string>
+	<string name="classic_undo">Undo</string>
+	<string name="classic_shrink_cell">Shrink the cell</string>
+	<string name="classic_grow_cell">Grow the cell</string>
+</resources>

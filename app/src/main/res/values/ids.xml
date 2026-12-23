@@ -1,0 +1,6 @@
+<resources>
+	<item name="action_reload" type="id" />
+	<item name="action_complete" type="id" />
+	<item name="action_delete" type="id" />
+	<item name="action_clear_selection" type="id" />
+</resources>

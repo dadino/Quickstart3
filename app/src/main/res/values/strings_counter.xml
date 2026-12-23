@@ -1,0 +1,21 @@
+<resources>
+	<string name="counter_state_title">Main state</string>
+	<string name="counter_state_explanation">Each tap sends an event. The updater answers with a new state.</string>
+	<string name="counter_increment">Increment</string>
+	<string name="counter_decrement">Decrement</string>
+	<string name="counter_reset">Reset</string>
+	<plurals name="counter_emissions">
+		<item quantity="one">Emitted once</item>
+		<item quantity="other">Emitted %1$d times</item>
+	</plurals>
+	<string name="counter_sub_state_title">Sub-state</string>
+	<string name="counter_sub_state_explanation">Emitted only when the count crosses %1$d, so it changes far less often than the main state.</string>
+	<string name="counter_badge_high">High</string>
+	<string name="counter_badge_low">Low</string>
+	<string name="counter_signal_title">Signal</string>
+	<string name="counter_signal_explanation">A one-shot message for the view. It is not part of the state, so it is not shown again on rotation.</string>
+	<string name="counter_show_value">Show the value</string>
+	<string name="counter_signal_value">The count is %1$d</string>
+	<string name="counter_signal_high">The count is now high</string>
+	<string name="counter_signal_low">The count is low again</string>
+</resources>

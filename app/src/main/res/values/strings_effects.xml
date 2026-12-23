@@ -1,0 +1,24 @@
+<resources>
+	<string name="effects_dice_title">One answer</string>
+	<string name="effects_dice_explanation">SingleSideEffectHandler: the updater stays pure and asks for the random number with a side effect.</string>
+	<string name="effects_dice_roll">Roll the dice</string>
+	<string name="effects_send">Send request</string>
+	<string name="effects_requests">%1$d sent, %2$d answered</string>
+	<string name="effects_latest_title">Only the latest request</string>
+	<string name="effects_latest_explanation">disposeOnNewEffect = true. Tap quickly: only the last request is answered.</string>
+	<string name="effects_every_title">Every request</string>
+	<string name="effects_every_explanation">disposeOnNewEffect = false. Tap quickly: all of them are answered.</string>
+	<string name="effects_downloads_title">Keyed downloads</string>
+	<string name="effects_downloads_explanation">A custom handler with one subscription for each file. Restarting or cancelling a file leaves the others running.</string>
+	<string name="effects_downloads_combined">All downloads:</string>
+	<string name="effects_download_start">Start</string>
+	<string name="effects_download_restart">Restart</string>
+	<string name="effects_download_cancel">Cancel</string>
+	<string name="effects_load_title">Failure and retry</string>
+	<string name="effects_load_explanation">The handler reports progress and failure as events. The updater stores them as an Operation.</string>
+	<string name="effects_load_fail">Make the next load fail</string>
+	<string name="effects_load_start">Load</string>
+	<string name="effects_load_retry">Retry</string>
+	<string name="effects_error_network">The network is not available. Try again.</string>
+	<string name="effects_error_unknown">Something went wrong.</string>
+</resources>

@@ -10,7 +10,8 @@ Quickstart3 is an Android library (Kotlin, RxJava 2) providing a unidirectional-
 
 ```bash
 ./gradlew assembleDebug                      # build all modules
-./gradlew :core:testDebugUnitTest            # core unit tests (the only meaningful test suite)
+./gradlew :core:testDebugUnitTest            # core unit tests
+./gradlew :app:testDebugUnitTest             # sample updater tests (flows, decorators, task tree)
 ./gradlew :core:testDebugUnitTest --tests "com.dadino.quickstart3.core.tests.QuickLoopStateTests"
 ./gradlew :core:testDebugUnitTest --tests "*QuickLoopStateTests.sendEvent_updateState"
 ./gradlew publishToMavenLocal                # local publish for testing in consumer apps
@@ -36,7 +37,7 @@ Release commits bump both values and use the message format `vX.Y.Z (code) - add
 - `flow` → multi-step flows (`Flow`, `FlowStep`, `FlowUpdater*`) built on core `Updater`s
 - `icon`, `color`, `selectable`, `action` → small value-type modules (`Icon`/`ContextDrawable`, `ContextColor`, `Selectable`/`Id`, `Action`)
 - `ui` → RecyclerView adapters (`BaseListAdapter`, `ListItem`, `ListItemMetadata`, `GenericDiffUtils`, grid helpers), widgets, `Indent`
-- `app` → sample (`viewmodels/counter`, `spinner`, `grid`, `flow` are the reference examples)
+- `app` → Compose sample. `launchpad/` lists the scenarios in the `Scenario` enum; each `scenarios/<name>/` has Entities, ViewModel + Updater, handlers and Screen, and is the reference example for its topic (`counter` = basics, `effects`, `lifecycle`, `editor` = decorators, `checkout` = flow with advancements, `survey` = flow with step generation, `preferences`, `formatting`, `tasks` = `ListItem`/`Indent`, `classic` = Fragment and RecyclerView). To add one: enum entry, `SampleNavHost` branch, `AppModule` declaration. `quickloop/QuickLoopCompose.kt` connects a `BaseViewModel` to Compose; it is sample code, not library API
 
 ## Core architecture (QuickLoop)
 
@@ -57,6 +58,8 @@ Release commits bump both values and use the message format `vX.Y.Z (code) - add
 ## Tests
 
 Tests are in `core/src/test` and drive `QuickLoop` directly with `TestEntities.kt` (`TestState`, `TestStateUpdater`, `TestEvents`). Call `RxJavaSchedulerConfigurator.prepareRxJava()` in setup; tests rely on short sleeps / `MAX_WAIT_TIME_FOR_OBSERVABLES` because the loop runs async.
+
+`app/src/test` drives the sample updaters without a loop through `UpdaterRunner`.
 
 ## Conventions
 

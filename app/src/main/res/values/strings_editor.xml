@@ -1,0 +1,18 @@
+<resources>
+	<string name="editor_note">Note</string>
+	<plurals name="editor_edits">
+		<item quantity="one">%1$d edit</item>
+		<item quantity="other">%1$d edits</item>
+	</plurals>
+	<string name="editor_enabled">Enabled</string>
+	<string name="editor_history_title">History decorator</string>
+	<string name="editor_history_explanation">Records the text before the main updater changes it. When disabled it skips every event.</string>
+	<string name="editor_undo">Undo (%1$d)</string>
+	<string name="editor_autosave_title">Autosave decorator</string>
+	<string name="editor_autosave_explanation">Adds a side effect to each edit, and the handler that runs it. Saves one second after the last edit.</string>
+	<string name="editor_saved_text">Saved text: “%1$s”</string>
+	<string name="editor_fallback_title">Fallback decorator</string>
+	<string name="editor_fallback_explanation">Called only for the events that nobody else handled. Undoing with an empty history also ends here.</string>
+	<string name="editor_unknown">Send an unknown event</string>
+	<string name="editor_signal_unhandled">Nobody handled %1$s</string>
+</resources>
