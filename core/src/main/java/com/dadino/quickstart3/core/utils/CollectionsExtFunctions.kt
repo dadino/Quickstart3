@@ -24,10 +24,10 @@ inline fun <E, T : List<E>> T.toggleElement(element: E, crossinline compare: T.(
 }
 
 inline fun <E, T : List<E>> T.modifyElement(crossinline compare: T.(E) -> Boolean, crossinline change: T.(E) -> E): List<E> {
-	val elementInList = firstOrNull { compare(it) }
+	val index = indexOfFirst { compare(it) }
+	if (index < 0) return this
 
-	if (elementInList != null) {
-		change(elementInList)
-	}
-	return this
+	val modifiedList = toMutableList()
+	modifiedList[index] = change(this[index])
+	return modifiedList
 }

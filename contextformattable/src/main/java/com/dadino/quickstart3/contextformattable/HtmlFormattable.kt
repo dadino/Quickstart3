@@ -40,7 +40,7 @@ open class HtmlFormattable(
   }
 
   override fun getFlags(): Int {
-	return HtmlCompat.FROM_HTML_MODE_COMPACT
+	return flags
   }
 
   override fun equals(other: Any?): Boolean {

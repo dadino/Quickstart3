@@ -57,7 +57,7 @@ interface ContextColor : Parcelable {
   @Composable
   open fun getComposeColor(): androidx.compose.ui.graphics.Color {
 	val context = LocalContext.current
-	return remember { androidx.compose.ui.graphics.Color(getColor(context)) }
+	return remember(this, context) { androidx.compose.ui.graphics.Color(getColor(context)) }
   }
 
   @Parcelize
@@ -104,23 +104,12 @@ interface ContextColor : Parcelable {
 	}
 
 	override fun getColor(context: Context): Int {
-	  return Color.parseColor(if (hexString.startsWith("#")) hexString else "#$hexString")
+	  return parseHexColor(hexString)
 	}
 
 	@Composable
 	override fun getComposeColor(): androidx.compose.ui.graphics.Color {
-	  val colorLong = remember {
-		val hex = hexString.trimStart('#', '0', 'x').uppercase()
-		when (hex.length) {
-		  // RRGGBB format (6 digits): Default to full opacity (FF) -> FFRRGGBB
-		  6    -> "FF$hex".toLong(16)
-		  // AARRGGBB format (8 digits): -> AARRGGBB
-		  8    -> hex.toLong(16)
-		  // Invalid format
-		  else -> throw IllegalArgumentException("Invalid hex color string format: $this")
-		}
-	  }
-	  return remember(this) { androidx.compose.ui.graphics.Color(colorLong) }
+	  return remember(this) { androidx.compose.ui.graphics.Color(parseHexColor(hexString)) }
 	}
   }
 
@@ -218,3 +207,15 @@ fun @receiver:androidx.annotation.ColorInt Int.asIntColor(): ContextColor = Cont
 fun @receiver:androidx.annotation.ColorRes Int.asResColor(): ContextColor = ContextColor.Res(this)
 fun String.asHexColor(): ContextColor = ContextColor.Hex(this)
 fun SurfaceColor.colorOn(): ContextColor = ContextColor.OnSurface(this)
+
+/** Accepts RRGGBB (opaque) and AARRGGBB, with or without a leading "#" or "0x". */
+@androidx.annotation.ColorInt
+internal fun parseHexColor(hexString: String): Int {
+  val digits = hexString.removePrefix("#").removePrefix("0x")
+  val color = digits.toLongOrNull(16)
+  return when {
+	color != null && digits.length == 6 -> (0xFF000000 or color).toInt()
+	color != null && digits.length == 8 -> color.toInt()
+	else                                -> throw IllegalArgumentException("Invalid hex color string format: $hexString")
+  }
+}
