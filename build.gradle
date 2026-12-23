@@ -33,8 +33,8 @@ ext {
     minSdk = 26
     targetSdk = 36
 
-    versionCode = 90
-    versionName = "0.17.18"
+    versionCode = 100
+    versionName = "1.0.0"
 
     groupId = "io.github.dadino.quickstart3"
 }
