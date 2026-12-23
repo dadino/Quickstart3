@@ -7,7 +7,6 @@ import com.dadino.quickstart3.core.TestState
 import com.dadino.quickstart3.core.TestStateUpdater
 import com.dadino.quickstart3.core.TestSubState
 import com.dadino.quickstart3.core.TestUtils.MAX_WAIT_TIME_FOR_OBSERVABLES
-import com.dadino.quickstart3.core.TestUtils.testUpdater
 import com.dadino.quickstart3.core.components.OnConnectCallback
 import com.dadino.quickstart3.core.components.QuickLoop
 import com.dadino.quickstart3.core.entities.State
@@ -16,10 +15,7 @@ import io.reactivex.observers.TestObserver
 import org.junit.After
 import org.junit.Before
 import org.junit.Test
-import org.junit.runner.RunWith
-import org.mockito.junit.MockitoJUnitRunner
 
-@RunWith(MockitoJUnitRunner::class)
 class QuickLoopStateTests {
 
 	private lateinit var quickLoop: QuickLoop<TestState>
@@ -33,7 +29,7 @@ class QuickLoopStateTests {
 	fun setup() {
 		RxJavaSchedulerConfigurator.prepareRxJava()
 
-		updater = testUpdater()
+		updater = TestStateUpdater()
 
 		quickLoop = QuickLoop("testloop", updater, listOf(), onConnectCallback)
 		quickLoop.enableLogging = true

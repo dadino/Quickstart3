@@ -8,6 +8,8 @@ import com.dadino.quickstart3.core.entities.SideEffect
 import com.dadino.quickstart3.core.entities.Signal
 import com.dadino.quickstart3.core.entities.Start
 import com.dadino.quickstart3.core.entities.State
+import java.util.concurrent.CopyOnWriteArrayList
+import java.util.concurrent.atomic.AtomicInteger
 
 data class TestState(
 		val counter: Int = 0,
@@ -57,6 +59,22 @@ open class TestStateUpdater(useLogging: Boolean = true) : Updater<TestState> {
 	}
 }
 
+/** Remembers how the loop called it. The loop may run on another thread, hence the thread-safe types. */
+class RecordingTestStateUpdater : TestStateUpdater() {
+	val startCount = AtomicInteger()
+	val updateEvents = CopyOnWriteArrayList<Event>()
+
+	override fun start(): Start<TestState> {
+		startCount.incrementAndGet()
+		return super.start()
+	}
+
+	override fun update(previous: TestState, event: Event): Next<TestState> {
+		updateEvents.add(event)
+		return super.update(previous, event)
+	}
+}
+
 sealed class TestEvents {
 	class AskForSignal(val number: Int) : Event()
 	class AskForStartSideEffect(val number: Int) : Event()
@@ -76,7 +94,10 @@ sealed class TestEffects {
 
 class SetNumberEffectHandler : SingleSideEffectHandler<TestEffects.SetNumber>() {
 
+	val checkedEffects = CopyOnWriteArrayList<SideEffect>()
+
 	override fun checkClass(effect: SideEffect): Boolean {
+		checkedEffects.add(effect)
 		return effect is TestEffects.SetNumber
 	}
 

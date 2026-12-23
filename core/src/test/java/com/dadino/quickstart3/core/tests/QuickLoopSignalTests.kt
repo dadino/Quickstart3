@@ -15,10 +15,7 @@ import io.reactivex.observers.TestObserver
 import org.junit.After
 import org.junit.Before
 import org.junit.Test
-import org.junit.runner.RunWith
-import org.mockito.junit.MockitoJUnitRunner
 
-@RunWith(MockitoJUnitRunner::class)
 class QuickLoopSignalTests {
 
 	private lateinit var quickLoop: QuickLoop<TestState>

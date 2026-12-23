@@ -6,23 +6,18 @@ import com.dadino.quickstart3.core.TestEffects
 import com.dadino.quickstart3.core.TestEvents
 import com.dadino.quickstart3.core.TestState
 import com.dadino.quickstart3.core.TestStateUpdater
-import com.dadino.quickstart3.core.TestUtils
 import com.dadino.quickstart3.core.TestUtils.MAX_WAIT_TIME_FOR_OBSERVABLES
-import com.dadino.quickstart3.core.TestUtils.any
 import com.dadino.quickstart3.core.components.OnConnectCallback
 import com.dadino.quickstart3.core.components.QuickLoop
 import com.dadino.quickstart3.core.entities.State
 import io.reactivex.observers.BaseTestConsumer.TestWaitStrategy
 import io.reactivex.observers.TestObserver
 import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
-import org.junit.runner.RunWith
-import org.mockito.Mockito
-import org.mockito.Mockito.verify
-import org.mockito.junit.MockitoJUnitRunner
 
-@RunWith(MockitoJUnitRunner::class)
 class QuickLoopSideEffectTests {
 
 	private lateinit var quickLoop: QuickLoop<TestState>
@@ -37,9 +32,9 @@ class QuickLoopSideEffectTests {
 	fun setup() {
 		RxJavaSchedulerConfigurator.prepareRxJava()
 
-		sideEffectHandler = Mockito.spy(SetNumberEffectHandler())
+		sideEffectHandler = SetNumberEffectHandler()
 
-		updater = TestUtils.testUpdater()
+		updater = TestStateUpdater()
 
 		quickLoop = QuickLoop("testloop", updater, listOf(sideEffectHandler), onConnectCallback)
 		quickLoop.enableLogging = true
@@ -74,6 +69,7 @@ class QuickLoopSideEffectTests {
 		testObserver.assertValueAt(1) { (it as TestState).number == 1 }
 		testObserver.assertNotComplete()
 
-		verify(sideEffectHandler).checkClass(any(TestEffects.SetNumber::class.java))
+		assertEquals(1, sideEffectHandler.checkedEffects.size)
+		assertTrue(sideEffectHandler.checkedEffects.single() is TestEffects.SetNumber)
 	}
 }
